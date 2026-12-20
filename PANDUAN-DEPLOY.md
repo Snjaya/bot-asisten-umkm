@@ -48,36 +48,44 @@ token/kode = penipuan, abaikan dan laporkan.
 
 ---
 
-## Tahap 2 — Buat server Node.js di Altare dan upload kode (±5 menit)
+## Tahap 2 — Buat app Node.js di Altare dan upload kode (±10 menit)
 
-Tujuan: kode bot ada di server Altare, siap dijalankan.
+Tujuan: kode bot ada di Altare, siap dijalankan. Jalur gratisnya adalah
+tab **Apps**, bukan Instances (Instances berbayar per bulan dari Funds).
 
 1. Buka https://altare.gg lalu masuk ke console
-   (https://console.altare.gg). Daftar/login dengan Google atau email.
-   Bila diminta menautkan Discord untuk fitur reward, tautkan saja —
-   bot tetap gratis tanpa itu, tapi beberapa fitur akun membutuhkannya.
-2. Buat server baru (**Create server** / tombol +), pilih template
-   **Node.js**.
-3. Pilih lokasi terdekat yang tersedia (mis. Singapore/Jakarta bila ada).
-   Beri memori 512 MB saja sudah cukup untuk bot ini (paket Always Free
-   total 4 GB RAM, 125% CPU, 15 GB disk, 1 server).
-4. Tunggu instalasi template selesai, lalu buka servernya.
-5. Siapkan kode: unduh `bot-asisten-umkm.zip` dari chat, ekstrak di
-   laptop. Hasilnya folder `bot-asisten-umkm/` berisi `index.js`,
-   `package.json`, `.env.example`, folder `src/`, `test/`, dll.
-6. Di console Altare buka **File Manager**, lalu upload **isi** folder
-   `bot-asisten-umkm/` (semua file dan folder di dalamnya), BUKAN folder
-   luarnya. Bisa juga upload ZIP-nya lalu ekstrak di file manager,
-   kemudian pindahkan isinya ke root server.
+   (https://console.altare.gg). Daftar/login dengan Google atau email,
+   pakai kata sandi unik yang tidak dipakai di tempat lain.
+2. Selesaikan **verifikasi HP** yang diminta Altare untuk paket gratis
+   (Always Free: 4 GiB RAM, CPU 125%, disk 15 GiB, 1 app slot) lewat
+   aplikasi resmi Altare. Izin "install aplikasi lain" tidak diperlukan
+   untuk verifikasi — tolak saja. Setelah terverifikasi dan ter-link,
+   aplikasi/APK-nya boleh di-uninstall. Jangan klik Purchase Plans /
+   Buy Bolts, itu jalur berbayar.
+3. Di console buka tab **Apps** → **Create app** → software **Node.js**
+   → region **Singapore Asia Pacific** (yang berlabel **Plus** itu
+   berbayar) → beri nama, mis. `bot-asisten-umkm` → periksa halaman
+   review tidak ada harga/Funds/Plus → **Create app**.
+4. Tunggu instalasi selesai (status Stopped itu normal, kode belum
+   diupload). Catatan: log instalasi bisa menampilkan peringatan
+   `EBADENGINE` soal versi Node — abaikan selama berakhir
+   "Installation completed successfully"; bot ini cukup Node ≥ 18.
+5. Siapkan kode: ekstrak ZIP proyek di laptop. Hasilnya file
+   `index.js`, `package.json`, `.env.example`, folder `src/`, `test/`,
+   dll.
+6. Di console Altare buka menu **Files**, lalu upload **isi** folder
+   proyek (semua file dan folder di dalamnya), BUKAN folder luarnya.
+   File manager Altare **tidak punya tombol extract**, jadi jangan
+   upload ZIP mentah — ekstrak dulu di laptop, baru upload isinya.
 
-Hasil yang diharapkan: di root file manager server terlihat langsung
-`index.js`, `package.json`, dan `.env.example` (tidak terbungkus folder
-`bot-asisten-umkm/` lagi).
+Hasil yang diharapkan: di root Files terlihat langsung `index.js`,
+`package.json`, `.env.example`, dan folder `src/` (tidak terbungkus
+folder proyek lagi).
 
 Kalau error:
-- `index.js` ada di dalam subfolder → server tidak akan menemukan file
+- `index.js` ada di dalam subfolder → app tidak akan menemukan file
   utama. Pindahkan semua isi subfolder ke root.
-- Upload gagal/terputus → ulangi per file; total proyek hanya ±45 KB.
+- Upload gagal/terputus → ulangi per file; total proyek hanya ±50 KB.
 
 ---
 
@@ -85,7 +93,8 @@ Kalau error:
 
 Tujuan: bot tahu tokennya dan nama tokonya. File ini rahasia.
 
-1. Di File Manager Altare (root server), buat file baru bernama persis:
+1. Di menu **Files** Altare (root app), buat file baru (New file)
+   bernama persis:
    ```
    .env
    ```
@@ -110,13 +119,10 @@ Tujuan: bot tahu tokennya dan nama tokonya. File ini rahasia.
 Hasil yang diharapkan: file `.env` ada di root server sejajar
 `index.js`.
 
-Kalau error: file manager menolak nama `.env` (file tersembunyi) → cari
-opsi "show hidden files" di file manager, atau buat lewat console
-server bila tersedia:
-```bash
-cp .env.example .env
-```
-lalu edit `.env` dari file manager.
+Catatan: halaman **Startup → Variables** Altare hanya berisi variabel
+bawaan template dan tidak bisa menambah variabel sendiri, jadi token
+memang disimpan di file `.env` ini, bukan di sana. Pastikan
+`MAIN_FILE=index.js` di Startup (sudah benar secara bawaan).
 
 ---
 
@@ -124,14 +130,11 @@ lalu edit `.env` dari file manager.
 
 Tujuan: bot online dan membalas chat.
 
-1. Di console Altare buka **Startup** settings server. Set main file /
-   startup command ke:
-   ```
-   npm start
-   ```
-   (bila yang diminta nama file utama, isi `index.js`).
+1. Di console Altare buka menu **Console**. Startup command bawaannya
+   sudah menjalankan `node` pada `MAIN_FILE` (`index.js`), tidak perlu
+   diubah.
 2. Tekan **Start** (atau Restart bila sudah jalan).
-3. Buka tab **Console**/log server dan tunggu baris:
+3. Tunggu di log Console sampai muncul baris:
    ```
    ✅ Bot Telegram @tokoberkahjaya_bot online
    ```
@@ -158,7 +161,7 @@ Tujuan: hanya kamu yang bisa mengelola produk dan pesanan.
    /id
    ```
    Bot membalas ID numerik Telegram kamu, contoh `123456789`.
-2. Buka `.env` di File Manager Altare, isi baris admin dengan angka itu:
+2. Buka `.env` di menu **Files** Altare, isi baris admin dengan angka itu:
    ```env
    ADMIN_CHAT_ID=123456789
    ```
