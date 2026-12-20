@@ -1,0 +1,1 @@
+{"description":"Bot Telegram Asisten UMKM: katalog, keranjang, checkout, status pesanan, tombol inline, dan tanya-jawab AI (opsional). Diperkuat sesuai prinsip keamanan sistem informasi (lihat SECURITY.md).","engines":{"node":">=18"},"main":"index.js","name":"bot-asisten-umkm","scripts":{"start":"node index.js","test":"node --test"},"type":"commonjs","version":"2.1.0"}
