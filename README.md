@@ -171,19 +171,3 @@ PRD.md              dokumen kebutuhan produk
 - Bot melayani chat pribadi; di grup hanya katalog/menu/detail yang
   menyebut bot (`/katalog@namabot`). Checkout, status, dan perintah
   admin wajib chat pribadi supaya data pelanggan tidak bocor ke grup.
-
-## Deskripsi portofolio (siap pakai)
-> **Bot Telegram Asisten UMKM** ([demo live](https://t.me/TokoSonjaya_Bot)) —
-> Bot layanan pelanggan 24 jam untuk UMKM berbasis Node.js dan Telegram
-> Bot API resmi (long polling, tanpa library pihak ketiga): katalog
-> produk dengan tombol inline, keranjang, checkout bertahap dengan kode
-> order acak kriptografis, pelacakan status pesanan, panel admin lewat
-> chat, dan tanya-jawab AI (Gemini API) dengan fallback rule-based agar
-> tetap berjalan gratis tanpa API key. Diperkuat sesuai prinsip
-> keamanan sistem informasi: admin allowlist ID numerik, anti-IDOR,
-> rate limit, validasi input server-side, anti prompt injection, audit
-> log ter-redaksi (detail di SECURITY.md). Database JSON lokal atomik
-> tanpa native compile sehingga ringan di-deploy di cloud container
-> gratis (Altare, RAM ±50 MB). Logika inti terpisah dari lapisan
-> Telegram dan teruji 35 unit test (node:test). Teknologi: Node.js,
-> Telegram Bot API, Gemini API, JSON store.
